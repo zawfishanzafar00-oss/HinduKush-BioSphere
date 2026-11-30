@@ -266,6 +266,142 @@
     });
   }
 
+
+  const floraAtlas = [
+    {id:1,common:'Deodar',local:'Rough',scientific:'Cedrus deodara',group:'tree',family:'Pinaceae',habitat:'Wild mountain forests and slopes',description:'A large evergreen conifer with needle-like leaves and woody cones.',features:'Evergreen needles and upright woody cones',leaf:'Needle-like leaves',flower:'Cones; no showy flowers',range:'Recorded in Chitral Gol National Park',role:'Forest structure, shelter and watershed protection',record:'Chitral Gol National Park field study (2009–2010 collection; published 2011)'},
+    {id:2,common:'Chilgoza pine',local:'Chilhgoza',scientific:'Pinus gerardiana',group:'tree',family:'Pinaceae',habitat:'Wild mountain forests and dry slopes',description:'A pine tree recognised by its long needles and large cones containing edible seeds.',features:'Long needles and large seed-bearing cones',leaf:'Needles in bundles',flower:'Male and female cones',range:'Recorded in Chitral Gol National Park',role:'Native mountain woodland species and source of forest habitat',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:3,common:'Blue pine',local:'Choxeen',scientific:'Pinus wallichiana',group:'tree',family:'Pinaceae',habitat:'Wild montane forests',description:'An evergreen pine with long, slender, often drooping blue-green needles.',features:'Long slender needles and hanging cones',leaf:'Needles in bundles of five',flower:'Cones; no showy flowers',range:'Recorded in Chitral Gol National Park',role:'Forest cover and habitat for mountain wildlife',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:4,common:'Himalayan spruce',local:'Patup ar',scientific:'Picea smithiana',group:'tree',family:'Pinaceae',habitat:'Wild mountain forests',description:'A tall evergreen conifer with drooping branchlets and hanging cones.',features:'Drooping branchlets and long hanging cones',leaf:'Single stiff needles attached to woody pegs',flower:'Cones; no showy flowers',range:'Recorded in Chitral Gol National Park',role:'Montane forest structure and watershed protection',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:5,common:'Himalayan juniper',local:'Saroz',scientific:'Juniperus excelsa',group:'tree',family:'Cupressaceae',habitat:'Wild dry mountain slopes',description:'An evergreen coniferous tree with small scale-like or needle-like leaves and berry-like cones.',features:'Evergreen foliage and rounded berry-like cones',leaf:'Small scale-like or awl-shaped leaves',flower:'Small cones',range:'Recorded in Chitral Gol National Park',role:'Dry-slope woodland and local mountain habitat',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:6,common:'Himalayan birch',local:'Bulee',scientific:'Betula utilis',group:'tree',family:'Betulaceae',habitat:'High-altitude slopes near the mountain tree line',description:'A deciduous mountain tree with pale, peeling bark and serrated leaves.',features:'Distinctive pale papery bark',leaf:'Simple oval leaves with serrated edges',flower:'Catkins',range:'Recorded in Chitral Gol National Park, especially at higher elevations',role:'Important upper tree-line woodland species',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:7,common:'Himalayan oak',local:'Banj',scientific:'Quercus baloot',group:'tree',family:'Fagaceae',habitat:'Wild dry-temperate woodland and mountain slopes',description:'An evergreen or semi-evergreen oak with leathery leaves and acorns.',features:'Leathery leaves and acorn fruits',leaf:'Leathery leaves with variable margins',flower:'Small flowers; acorns are the fruit',range:'Recorded in Chitral Gol National Park',role:'Woodland habitat, soil protection and food for wildlife',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:8,common:'Walnut',local:'Birmogh',scientific:'Juglans regia',group:'tree',family:'Juglandaceae',habitat:'Wild and cultivated valley settings',description:'A deciduous tree with pinnate leaves and familiar edible nuts.',features:'Pinnate leaves and hard-shelled nuts',leaf:'Compound leaves with several leaflets',flower:'Male catkins and small female flowers',range:'Recorded in Chitral Gol National Park',role:'Food resource and tree cover in valley landscapes',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:9,common:'Russian olive',local:'Sinjoor',scientific:'Elaeagnus angustifolia',group:'tree',family:'Elaeagnaceae',habitat:'Wild and cultivated valley habitats',description:'A small tree with narrow silvery leaves and small olive-like fruits.',features:'Silvery foliage and small fruits',leaf:'Narrow lance-shaped leaves with silvery scales',flower:'Small, fragrant flowers',range:'Recorded in Chitral Gol National Park',role:'Valley vegetation and food for birds and other wildlife',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:10,common:'Wild almond',local:'Kandu',scientific:'Prunus dulcis',group:'tree',family:'Rosaceae',habitat:'Wild mountain slopes',description:'A deciduous relative of cultivated almond with spring blossoms and stone fruits.',features:'Blossoms followed by hard-shelled fruits',leaf:'Simple, narrow oval leaves with toothed edges',flower:'Five-petalled blossoms, often pale pink or white',range:'Recorded in Chitral Gol National Park',role:'Supports pollinators and contributes to native woody vegetation',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:11,common:'Sea wormwood',local:'Bespuk',scientific:'Artemisia maritima',group:'shrub',family:'Asteraceae',habitat:'Wild dry slopes and open steppe',description:'An aromatic, drought-adapted plant with finely divided grey-green foliage and small flower heads.',features:'Fine foliage and clustered flower heads',leaf:'Narrow, divided grey-green leaves',flower:'Small clustered flower heads',range:'Recorded in Chitral Gol National Park',role:'Part of the dry-steppe plant community',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:12,common:'Short-leaved wormwood',local:'Droon',scientific:'Artemisia brevifolia',group:'shrub',family:'Asteraceae',habitat:'Wild dry mountain slopes',description:'A small aromatic shrub with short divided leaves and inconspicuous flower heads.',features:'Short divided leaves and small flower heads',leaf:'Short, divided leaves',flower:'Small clustered heads',range:'Recorded in Chitral Gol National Park',role:'Characteristic shrub of dry mountain vegetation',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:13,common:'Small-flowered wormwood',local:'Kharkalich',scientific:'Artemisia parviflora',group:'shrub',family:'Asteraceae',habitat:'Wild mountain slopes',description:'A small wild Artemisia shrub with fine foliage and small flower heads.',features:'Fine foliage and small flower heads',leaf:'Finely divided leaves',flower:'Small flower heads',range:'Recorded in Chitral Gol National Park',role:'Part of the local dry-slope plant community',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:14,common:'Caper bush',local:'Kaveer',scientific:'Capparis spinosa',group:'shrub',family:'Capparaceae',habitat:'Wild rocky and dry slopes',description:'A spreading shrub with rounded leaves, showy flowers and elongated fruits.',features:'Showy flowers and elongated fruits',leaf:'Rounded to oval leaves',flower:'Large white to pinkish flowers with long stamens',range:'Recorded in Chitral Gol National Park',role:'Flowering shrub that provides resources for pollinators',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:15,common:'Himalayan wild rose',local:'Thorny',scientific:'Rosa webbiana',group:'shrub',family:'Rosaceae',habitat:'Wild mountain slopes and scrub',description:'A thorny mountain rose with compound leaves, five-petalled flowers and rose hips.',features:'Prickly stems and rose-hip fruits',leaf:'Pinnate leaves with toothed leaflets',flower:'Five-petalled pink to white flowers',range:'Recorded in Chitral Gol National Park',role:'Flowering shrub that supports pollinators and provides cover',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:16,common:'Tamarisk',local:'Hinju',scientific:'Tamarix dioica',group:'shrub',family:'Tamaricaceae',habitat:'Wild valley and streamside habitats',description:'A large shrub with slender branches and tiny scale-like leaves.',features:'Fine branchlets and small scale-like leaves',leaf:'Tiny scale-like leaves along slender stems',flower:'Small flowers in narrow clusters',range:'Recorded in Chitral Gol National Park',role:'Woody vegetation in valley habitats',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:17,common:'Himalayan ephedra',local:'Somani',scientific:'Ephedra gerardiana',group:'shrub',family:'Ephedraceae',habitat:'Wild dry and high-altitude slopes',description:'A low shrub with green jointed stems and very small scale-like leaves.',features:'Green segmented stems',leaf:'Tiny scale-like leaves at stem joints',flower:'Small reproductive cones',range:'Recorded in Chitral Gol National Park; the study notes harvesting pressure',role:'Native dry-slope plant; populations need careful conservation',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:18,common:'Giant fennel',local:'Raw',scientific:'Ferula narthex',group:'herb',family:'Apiaceae',habitat:'Wild open mountain slopes',description:'A large perennial herb with finely divided leaves and tall flowering stems.',features:'Tall flowering stem and large compound flower clusters',leaf:'Finely divided leaves',flower:'Yellow flowers in compound umbels',range:'Recorded in Chitral Gol National Park; the study notes harvesting pressure',role:'Part of the native mountain herb community; avoid disturbance',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:19,common:'Syrian rue',local:'Ispandur',scientific:'Peganum harmala',group:'herb',family:'Nitrariaceae',habitat:'Wild dry and disturbed ground',description:'A perennial herb with narrow divided leaves and distinctive rounded seed capsules.',features:'Divided leaves and rounded seed capsules',leaf:'Narrow, deeply divided leaves',flower:'Solitary pale flowers',range:'Recorded in Chitral Gol National Park',role:'Part of the local dry-ground plant community',record:'Chitral Gol National Park field study (published 2011)'},
+    {id:20,common:'London rocket',local:'Khelikheli',scientific:'Sisymbrium irio',group:'herb',family:'Brassicaceae',habitat:'Wild and cultivated disturbed ground',description:'An annual herb with small yellow flowers and narrow seed pods.',features:'Small yellow flowers and slender seed pods',leaf:'Lower leaves deeply divided; upper leaves narrower',flower:'Small four-petalled yellow flowers',range:'Recorded in Chitral Gol National Park',role:'Annual wild herb in disturbed and open habitats',record:'Chitral Gol National Park field study (published 2011)'}
+  ];
+
+  const floraGrid = $('#atlas-grid');
+  function floraCard(item, index) {
+    return `
+      <article class="fauna-flip-card flora-flip-card"
+        data-kind="${item.group}"
+        data-name="${esc((item.common + ' ' + item.scientific).toLowerCase())}">
+        <div class="fauna-flip-inner">
+          <div class="fauna-face fauna-front">
+            <div class="fauna-photo-wrap">
+              <div class="flora-photo-placeholder" id="placeholder-atlas-grid-${item.id}">
+                <span>✿</span><small>Loading exact-species photograph…</small>
+              </div>
+              <img class="fauna-photo"
+                loading="${index < 4 ? 'eager' : 'lazy'}"
+                alt="${esc(item.common)} (${esc(item.scientific)})"
+                data-taxon="${esc(item.scientific)}"
+                data-target="#atlas-grid"
+                data-species-id="${item.id}">
+              <span class="photo-source-label">REFERENCE PHOTOGRAPH</span>
+            </div>
+            <p class="fauna-image-credit" id="photo-credit-atlas-grid-${item.id}">Searching iNaturalist for an exact-species photograph…</p>
+            <div class="fauna-card-copy">
+              <span class="species-meta-tag">${item.group.toUpperCase()} · ${esc(item.family)}</span>
+              <h2>${esc(item.common)}</h2>
+              <i>${esc(item.scientific)}</i>
+              <p><b>Chitrali name:</b> ${esc(item.local)}<br>${esc(item.habitat)}</p>
+              <button type="button" class="btn btn-outline flip-flora">Flip card ↻</button>
+            </div>
+          </div>
+          <div class="fauna-face fauna-back">
+            <span class="mini-label">CHITRAL FLORA · ${String(index + 1).padStart(2, '0')}</span>
+            <h2>${esc(item.common)}</h2>
+            <i>${esc(item.scientific)}</i>
+            <dl>
+              <dt>Local name</dt><dd>${esc(item.local)}</dd>
+              <dt>Features</dt><dd>${esc(item.features)}</dd>
+              <dt>Leaves</dt><dd>${esc(item.leaf)}</dd>
+              <dt>Flowers</dt><dd>${esc(item.flower)}</dd>
+            </dl>
+            <div class="fauna-card-actions">
+              <button type="button" class="btn btn-primary view-flora-details">View full profile →</button>
+              <button type="button" class="btn btn-outline flip-flora">Back ↻</button>
+            </div>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function openFloraDetails(item) {
+    const fields = [
+      ['Chitrali name', item.local],
+      ['Family', item.family],
+      ['Growth form', item.group],
+      ['Description', item.description],
+      ['Identifying features', item.features],
+      ['Leaves', item.leaf],
+      ['Flowers / reproductive structures', item.flower],
+      ['Habitat', item.habitat],
+      ['Chitral record', item.range],
+      ['Ecological role', item.role],
+      ['Evidence', item.record]
+    ];
+    $('#species-modal-content').innerHTML = `
+      <span class="mini-label">HINDUKUSH FLORA ATLAS · CHITRAL</span>
+      <h2>${esc(item.common)}</h2>
+      <i>${esc(item.scientific)}</i>
+      <dl class="modal-species-facts">
+        ${fields.map(([key, value]) => `<dt>${esc(key)}</dt><dd>${esc(value)}</dd>`).join('')}
+      </dl>
+      <p class="photo-credit">Reference study: <a href="https://pakbs.org/pjbot/papers/1751987961.pdf" target="_blank" rel="noopener">Important Medicinal Plants of Chitral Gol National Park (2011) ↗</a></p>
+      <p class="muted">Educational species profile. Local names and recorded presence follow the cited Chitral Gol study; this selected atlas is not a complete flora checklist for all of Chitral.</p>`;
+    detailModal.classList.remove('hidden');
+  }
+
+  function renderFlora() {
+    if (!floraGrid) return;
+    const query = ($('#flora-search')?.value || '').trim().toLowerCase();
+    const filter = document.querySelector('#flora-filters .active')?.dataset.floraFilter || 'all';
+    const results = floraAtlas.filter(item =>
+      (filter === 'all' || item.group === filter) &&
+      `${item.common} ${item.local} ${item.scientific} ${item.family} ${item.habitat}`.toLowerCase().includes(query)
+    );
+    floraGrid.innerHTML = results.map(floraCard).join('') ||
+      '<div class="panel">No Chitral plant profiles match that search.</div>';
+    const count = $('#flora-count');
+    if (count) count.textContent = String(floraAtlas.length).padStart(2, '0');
+    floraGrid.querySelectorAll('.flora-flip-card img[data-taxon]').forEach(img => {
+      loadTaxonPhoto(img.dataset.taxon, img);
+    });
+  }
+
+  if (floraGrid) {
+    renderFlora();
+    $('#flora-search')?.addEventListener('input', renderFlora);
+    $('#flora-filters')?.addEventListener('click', event => {
+      const button = event.target.closest('[data-flora-filter]');
+      if (!button) return;
+      $('#flora-filters').querySelectorAll('button').forEach(item => item.classList.toggle('active', item === button));
+      renderFlora();
+    });
+    floraGrid.addEventListener('click', event => {
+      const card = event.target.closest('.flora-flip-card');
+      if (!card) return;
+      const item = floraAtlas.find(entry =>
+        `${entry.common} ${entry.scientific}`.toLowerCase() === card.dataset.name
+      );
+      if (event.target.closest('.flip-flora')) card.classList.toggle('is-flipped');
+      if (event.target.closest('.view-flora-details') && item) openFloraDetails(item);
+    });
+  }
+
+
   // -------------------- FLORA ATLAS PHOTOGRAPHS --------------------
   const curatedPlantPhotos = {
     'Primula denticulata': {

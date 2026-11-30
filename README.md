@@ -21,7 +21,8 @@ The static preview does not execute Vercel serverless API routes. To test the AP
 - Existing 55-plant regional candidate catalogue and offline trait-matching workflow.
 - Plant species photographs retrieved from exact-name GBIF records, with exact-name iNaturalist taxon-photo fallback.
 - **Online plant identification:** `/api/plant-identify` securely proxies images to Pl@ntNet. Configure `PLANTNET_API_KEY` in Vercel environment variables. The key is not exposed to browser JavaScript.
-- **Fauna Atlas:** markhor, snow leopard, Siberian ibex and Himalayan monal profiles with real reference photographs, image credits, habitat, diet, range, behaviour, ecological role, conservation notes and threats.
+- **Fauna Atlas:** image-led wildlife profiles with flip cards, exact-taxon photo lookup, image credits and expanded field details.
+- **Chitrali Flora Atlas:** 20 selected plant profiles documented in the 2011 Chitral Gol National Park field study, with local names, botanical features, habitats, exact-taxon iNaturalist photographs, flip cards and expanded profiles. This is a selected Chitral Gol collection, not a complete district-wide flora checklist.
 - Interactive fauna flashcards with a flip interaction and expanded profile modal.
 - **Offline image screening:** TensorFlow.js + pretrained MobileNet V2 can classify plant and animal photographs in the browser and displays its actual ImageNet top labels. It is a broad general-purpose classifier, not a specialist Chitral flora/fauna model. It may not distinguish local species and cannot diagnose disease. Results are not verified identifications.
 - English/Urdu toggle and existing RTL behaviour (translation coverage remains partial).

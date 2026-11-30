@@ -355,6 +355,9 @@ $('#today-label').textContent=new Intl.DateTimeFormat(undefined,{dateStyle:'full
 
 function renderSpecies(target,query='',filter='all'){
 
+ if(target==='#atlas-grid')return; // Flora Atlas is rendered by the matching flip-card system in biosphere-upgrades.js.
+
+
  const q=query.toLowerCase();
 
  const found=species.filter(s=>{

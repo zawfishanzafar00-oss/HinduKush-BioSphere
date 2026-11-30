@@ -91,7 +91,36 @@
       <div class="source-note"><b>Research basis:</b> Species and local-use notes are drawn from published ethnobotanical work in Lotkuh and other Chitral valleys. Traditional-use reports are cultural records, not proof of clinical effectiveness or safety. Photos are community observation references when available and may not be from Chitral.</div>
     </section>
 
-    <section class="view" id="view-atlas"><div class="page-title-row"><div><span class="eyebrow">REGIONAL BIODIVERSITY</span><h1>Hindukush Flora <em>Atlas</em></h1><p>A starter catalogue of plants associated with the wider Chitral and Hindukush region, with names, habitats and recorded community roles.</p></div><button class="btn btn-primary" data-go="identify">Open plant detection →</button></div><div class="atlas-toolbar"><label class="atlas-search">⌕ <input id="atlas-search" type="search" placeholder="Search scientific or local names..."></label><span class="soft-tag">55 starter profiles</span></div><div class="atlas-filters" id="atlas-filters"><button type="button" class="filter-chip active" data-filter="all">All plants</button><button type="button" class="filter-chip" data-filter="flowers">Flowers</button><button type="button" class="filter-chip" data-filter="medicinal">Traditional-use records</button><button type="button" class="filter-chip" data-filter="trees">Trees</button><button type="button" class="filter-chip" data-filter="shrubs">Shrubs</button><button type="button" class="filter-chip" data-filter="herbs">Herbs</button><button type="button" class="filter-chip" data-filter="alpine">Mountain / alpine</button><button type="button" class="filter-chip" data-filter="chitral">Chitral study records</button></div><div class="species-grid" id="atlas-grid"></div><div class="source-note">Regional occurrence and local names need source-by-source verification. The collection is a research starting point, not a confirmed Chitral flora checklist. Traditional-use notes are not medical advice; never self-prescribe a plant.</div></section>
+    <section class="view" id="view-atlas">
+      <div class="page-title-row">
+        <div>
+          <span class="eyebrow">CHITRAL GOL · REGIONAL PLANT COLLECTION</span>
+          <h1>Chitrali Flora <em>Atlas</em></h1>
+          <p>Explore 20 plant species recorded in Chitral Gol National Park, with local names, identifying features, habitats and reference photographs.</p>
+        </div>
+        <button class="btn btn-primary" data-go="identify">Open plant detection →</button>
+      </div>
+      <div class="fauna-intro flora-intro">
+        <div>
+          <span class="mini-label">PLANTS OF CHITRAL</span>
+          <h2>Mountain trees, shrubs and herbs</h2>
+          <p>This selected collection is based on a published field study of Chitral Gol National Park. It highlights documented local flora rather than mixing in unrelated global garden or crop species.</p>
+        </div>
+        <div class="fauna-stat"><b id="flora-count">20</b><span>Chitral plant profiles in this atlas</span></div>
+      </div>
+      <div class="atlas-toolbar">
+        <label class="atlas-search">⌕ <input id="flora-search" type="search" placeholder="Search local or scientific names..."></label>
+        <span class="soft-tag">20 Chitral records · Trees · Shrubs · Herbs</span>
+      </div>
+      <div class="atlas-filters" id="flora-filters">
+        <button type="button" class="filter-chip active" data-flora-filter="all">All plants</button>
+        <button type="button" class="filter-chip" data-flora-filter="tree">Trees</button>
+        <button type="button" class="filter-chip" data-flora-filter="shrub">Shrubs</button>
+        <button type="button" class="filter-chip" data-flora-filter="herb">Herbs</button>
+      </div>
+      <div class="fauna-grid flora-grid" id="atlas-grid"></div>
+      <div class="source-note">Source: Khan et al. (2011), <i>Important Medicinal Plants of Chitral Gol National Park (CGNP), Pakistan</i>, Pakistan Journal of Botany 43(2): 797–809. The study documented 31 plant species; this atlas presents a selected set of 20. It is not a complete checklist for every valley in Chitral. Local names follow the study where supplied. <a href="https://pakbs.org/pjbot/papers/1751987961.pdf" target="_blank" rel="noopener">Read the published study ↗</a></div>
+    </section>
 
     <section class="view" id="view-community"><div class="page-title-row"><div><span class="eyebrow">COMMUNITY FIELD NETWORK</span><h1>Bio-<em>Observations</em></h1><p>Record plant and wildlife encounters in a personal notebook and export them for later review.</p></div><span class="status-chip">LOCAL-ONLY STORAGE</span></div><div class="community-layout"><form class="panel" id="observation-form"><span class="mini-label">FIELD NOTE FORM</span><h2>Record a biodiversity observation</h2><div class="field-grid"><label>Category<select id="obs-category"><option value="Plant">Plant</option><option value="Animal">Animal</option><option value="Other">Other / uncertain</option></select></label><label>Local / common name<input id="obs-name" required maxlength="80" placeholder="Name if known"></label><label>Scientific name<input id="obs-scientific" maxlength="100" placeholder="If known"></label><label>Date observed<input id="obs-date" type="date" required></label><label>Habitat<select id="obs-habitat"><option>Mountain meadow</option><option>Forest / woodland</option><option>Riverside / wet ground</option><option>Farmland / garden</option><option>Dry rocky slope</option><option>Other / unknown</option></select></label><label>General area<input id="obs-area" maxlength="100" placeholder="e.g. Booni valley (optional)"></label><label>Approx. elevation (m)<input id="obs-elevation" type="number" min="0" max="9000" placeholder="Optional"></label></div><label class="block-label">Photograph (optional)<input id="obs-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><label class="block-label">Visible features / notes<textarea id="obs-notes" rows="3" maxlength="800" placeholder="Describe visible features, behaviour, habitat and other evidence..."></textarea></label><label class="consent"><input type="checkbox" id="obs-consent" required> I understand this record is stored only in this browser and is not verified or shared.</label><button class="btn btn-primary" type="submit">Save observation →</button></form><aside class="panel"><span class="mini-label">YOUR FIELD NOTEBOOK</span><h2>Saved observations</h2><p class="muted">These records remain on this device. Export them before clearing browser data.</p><button class="btn btn-outline" id="export-observations">Export observations (JSON)</button><div id="observation-list" class="journal-list"></div><div class="tip-warning">Do not publish exact locations of rare or vulnerable species. Respect local knowledge and ask permission before documenting it.</div></aside></div></section>
 

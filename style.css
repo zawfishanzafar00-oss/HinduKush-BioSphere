@@ -165,3 +165,16 @@ p{line-height:1.7}
 html[dir="rtl"] .fauna-back dl,html[dir="rtl"] .modal-species-facts{direction:rtl}
 
 .fauna-image-credit{font-size:10px!important;line-height:1.45!important;color:#6d7480;margin:0;padding:8px 13px;background:#f4f0e8;border-bottom:1px solid #ded6c9}.fauna-image-credit a{color:#805d2d;text-decoration:underline;font-weight:700}
+
+
+/* Flora Atlas — uses the same image-led flip-card system as the Fauna Atlas. */
+.flora-grid{margin-top:18px}
+.flora-photo-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:#536b55;background:linear-gradient(145deg,#e7eddf,#d5dfd0);z-index:1}
+.flora-photo-placeholder span{font-size:42px;line-height:1}
+.flora-photo-placeholder small{font-size:12px;line-height:1.4}
+.flora-photo-placeholder.hidden{display:none}
+.flora-flip-card .fauna-photo{position:relative;z-index:2}
+.flora-flip-card .fauna-photo.hidden{display:none}
+.flora-flip-card .fauna-front .fauna-card-copy p{line-height:1.55}
+.flora-intro{margin-top:24px}
+@media(max-width:900px){.flora-grid{grid-template-columns:1fr}}
