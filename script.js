@@ -700,16 +700,28 @@ let qi=0,score=0,answered=false;function showQuiz(){const q=quizzes[qi];$('#quiz
   let mapStarted=false;
 
   function loadMap(){
-
     if(!mapEl||mapStarted)return;
-
-    const init=()=>{if(!window.L){mapEl.innerHTML='<div class="map-fallback"><b>Map library unavailable.</b><p>Connect to the internet to load the OpenStreetMap view. Your local field notebook is unaffected.</p></div>';return}
-
-      const map=L.map(mapEl,{scrollWheelZoom:false}).setView([35.85,71.78],8);window.hkRegionalMap=map;mapStarted=true;
-
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
-
-     const studyAreas = [
+    mapStarted=true;
+    if(!document.getElementById('hk-offline-map-style')){
+      const style=document.createElement('style');style.id='hk-offline-map-style';style.textContent=`
+      #regional-map{min-height:580px!important;height:auto!important;background:#e8eadc;border-radius:16px;overflow:hidden}
+      .hk-offline-map{padding:16px;color:#183b2c;font-family:inherit}
+      .hk-map-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+      .hk-map-heading b{display:block;font-size:18px}.hk-map-heading small,.hk-map-side-title small{display:block;color:#557064;font-size:12px;margin-top:3px}
+      .hk-map-heading>span{font-size:11px;font-weight:800;letter-spacing:.08em;background:#d6e8d6;padding:8px 10px;border-radius:20px}
+      .hk-map-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(235px,.8fr);gap:14px}
+      .hk-map-canvas{min-width:0}.hk-map-canvas svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #a7b8a2}
+      .hk-map-marker{cursor:pointer;outline:none}.hk-map-marker .marker-halo{fill:#fff;opacity:.75}.hk-map-marker .marker-dot{fill:#1e6749;stroke:#fff;stroke-width:3}.hk-map-marker text{fill:#fff;font-size:11px;font-weight:800;pointer-events:none}.hk-map-marker.protected .marker-dot{fill:#b36a2e}.hk-map-marker.active .marker-halo{fill:#e7b85e;opacity:.8}.hk-map-marker.active .marker-dot{stroke:#f4c75c;stroke-width:5}
+      .hk-map-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#456354;padding:9px 2px}.hk-map-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1e6749;margin-right:5px}.hk-map-legend i.protected-key{background:#b36a2e}
+      .hk-map-side{background:#f7f7ef;border:1px solid #d0d9c9;border-radius:14px;padding:12px;min-width:0}.hk-map-side-title{font-weight:800;margin-bottom:9px}.hk-map-location-list{display:grid;gap:5px;max-height:265px;overflow:auto}
+      .hk-map-location{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid transparent;background:#edf1e8;color:#234333;border-radius:9px;padding:8px;cursor:pointer;font:inherit}.hk-map-location.active{border-color:#317653;background:#dceadd}.hk-map-number{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:#1e6749;color:white;font-size:12px;font-weight:800}.hk-map-location:nth-child(n+9) .hk-map-number{background:#b36a2e}.hk-map-location b{display:block;font-size:12px}.hk-map-location small{display:block;font-size:10px;color:#62776a}
+      .hk-map-detail{margin-top:10px;padding:11px;background:white;border-radius:10px;max-height:290px;overflow:auto;font-size:12px}.hk-map-detail>b{font-size:14px}.hk-map-detail h4{margin:10px 0 4px}.hk-map-detail ul{margin:3px 0;padding-left:18px}.hk-map-detail li{margin:2px 0}.hk-map-detail a{color:#176342;font-weight:700}.hk-map-detail>small{display:block;color:#6a786e;margin-top:8px}
+      .hk-map-disclaimer{font-size:11px;color:#50695b;margin:10px 2px 0}
+      @media(max-width:760px){.hk-map-layout{grid-template-columns:1fr}.hk-map-location-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px}.hk-map-detail{max-height:none}}
+      @media(max-width:420px){.hk-map-location-list{grid-template-columns:1fr}.hk-map-heading{align-items:flex-start;flex-direction:column}}
+      `;document.head.appendChild(style);
+    }
+    const studyAreas = [
 
   {
 
@@ -1095,97 +1107,22 @@ let qi=0,score=0,answered=false;function showQuiz(){const q=quizzes[qi];$('#quiz
 
   }
 
-];
-
-studyAreas.forEach(area => {
-
-  L.marker(area.coords)
-
-    .addTo(map)
-
-    .bindPopup(`
-
-  <div class="biodiversity-popup">
-
-    <h3>${area.name}</h3>
-
-    <p>${area.note}</p>
-
-    ${area.flora ? `
-
-      <h4>🌿 Flora</h4>
-
-      <ul>
-
-        ${area.flora.map(item => `<li>${item}</li>`).join('')}
-
-      </ul>
-
-    ` : ''}
-
-    ${area.fauna ? `
-
-      <h4>🐾 Fauna</h4>
-
-      <ul>
-
-        ${area.fauna.map(item => `<li>${item}</li>`).join('')}
-
-      </ul>
-
-    ` : ''}
-
-    ${area.research ? `
-
-      <p><strong>Research:</strong> ${area.research}</p>
-
-    ` : ''}
-
-    ${area.source ? `
-
-      <a href="${area.source}" target="_blank" rel="noopener noreferrer">
-
-        Read research source
-
-      </a>
-
-    ` : ''}
-
-    <p><small>Generalized study-area reference, not a precise species sighting. Species records require individual verification.</small></p>
-
-  </div>
-
-`);
-
-});
-
-      L.marker([35.933,71.667]).addTo(map).bindPopup('<b>Chitral Gol National Park</b><br>Published research documents habitat for Kashmir markhor and snow leopard. Protected-area reference, not a current sighting.<br><a href="https://www.pakbs.org/pjbot/PDFs/45%28S1%29/75.pdf" target="_blank" rel="noopener">Research source</a>');
-
-      L.marker([35.9337,71.6487]).addTo(map).bindPopup('<b>Chitral Bashkar Garmchashm Biosphere Reserve</b><br>UNESCO biosphere-reserve reference area with mountain habitats for markhor, ibex and snow leopard. Generalized marker, not a live sighting.<br><a href="https://www.unesco.org/en/mab/chitral-bashkar-garmchashm" target="_blank" rel="noopener">UNESCO source</a>');
-
-      setTimeout(()=>map.invalidateSize(),250);
-
-    };
-
-    if(window.L){init();return}
-
-    mapEl.innerHTML='<div class="map-fallback"><b>Loading Chitral map…</b><p>If the map does not appear, check the internet connection and reload this section.</p></div>';
-    const css=document.createElement('link');css.rel='stylesheet';css.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
-    const sources=['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
-    let sourceIndex=0;
-    const tryScript=()=>{
-      const script=document.createElement('script');
-      script.src=sources[sourceIndex];
-      script.onload=()=>{try{init()}catch(error){mapEl.innerHTML='<div class="map-fallback"><b>Map could not be initialized.</b><p>Please reload the map section.</p></div>';console.error('[BioSphere map]',error)}};
-      script.onerror=()=>{
-        sourceIndex++;
-        if(sourceIndex<sources.length)tryScript();
-        else mapEl.innerHTML='<div class="map-fallback"><b>Map service could not be reached.</b><p>The rest of HinduKush BioSphere remains available.</p></div>';
-      };
-      document.head.appendChild(script);
-    };
-    tryScript();
-
+];;
+    const protectedAreas = [
+      {name:'Chitral Gol National Park',coords:[35.933,71.667],note:'Published research documents habitat for Kashmir markhor and snow leopard. Protected-area reference, not a current sighting.',source:'https://www.pakbs.org/pjbot/PDFs/45%28S1%29/75.pdf'},
+      {name:'Chitral Bashkar Garmchashm Biosphere Reserve',coords:[35.9337,71.6487],note:'UNESCO biosphere-reserve reference area. Generalized marker, not a live wildlife sighting.',source:'https://www.unesco.org/en/mab/chitral-bashkar-garmchashm'}
+    ];
+    const allPoints=studyAreas.map((a,i)=>({...a,kind:'study',number:i+1})).concat(protectedAreas.map((a,i)=>({...a,kind:'protected',number:studyAreas.length+i+1,flora:[],fauna:[],research:''})));
+    const minLon=71.50,maxLon=72.60,minLat=35.78,maxLat=36.52;
+    const project=([lat,lon])=>({x:52+((lon-minLon)/(maxLon-minLon))*796,y:48+((maxLat-lat)/(maxLat-minLat))*450});
+    const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const markers=allPoints.map(p=>{const q=project(p.coords);return `<g class="hk-map-marker ${p.kind==='protected'?'protected':'study'}" data-point="${p.number-1}" tabindex="0" role="button" aria-label="${esc(p.name)}"><circle class="marker-halo" cx="${q.x}" cy="${q.y}" r="17"></circle><circle class="marker-dot" cx="${q.x}" cy="${q.y}" r="11"></circle><text x="${q.x}" y="${q.y+4}" text-anchor="middle">${p.number}</text></g>`}).join('');
+    const cards=allPoints.map(p=>`<button type="button" class="hk-map-location" data-point="${p.number-1}"><span class="hk-map-number">${p.number}</span><span><b>${esc(p.name)}</b><small>${p.kind==='protected'?'Protected-area reference':'Biodiversity study area'}</small></span></button>`).join('');
+    mapEl.innerHTML=`<div class="hk-offline-map"><div class="hk-map-heading"><div><b>Chitral · Hindu Kush</b><small>Offline regional orientation map · generalized reference locations</small></div><span>OFFLINE READY</span></div><div class="hk-map-layout"><div class="hk-map-canvas"><svg viewBox="0 0 900 560" role="img" aria-label="Schematic offline map of Chitral showing eight biodiversity study areas and two protected-area references"><defs><linearGradient id="hkMapBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8eadc"/><stop offset="1" stop-color="#cbd8c6"/></linearGradient><pattern id="hkMapGrid" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M45 0H0V45" fill="none" stroke="#829b83" stroke-opacity=".22" stroke-width="1"/></pattern></defs><rect width="900" height="560" rx="18" fill="url(#hkMapBg)"/><rect width="900" height="560" rx="18" fill="url(#hkMapGrid)"/><g fill="none" stroke="#8da58d" stroke-opacity=".5" stroke-width="2"><path d="M-30 120 Q100 30 205 120 T430 105 T650 95 T930 130"/><path d="M-20 170 Q110 80 220 170 T440 155 T670 145 T930 180"/><path d="M-20 390 Q100 300 220 390 T450 375 T680 365 T930 400"/><path d="M-20 440 Q100 350 220 440 T450 425 T680 415 T930 450"/></g><path d="M-10 320 C120 270 180 345 290 300 S470 230 570 275 S760 350 920 255" fill="none" stroke="#6a9fb0" stroke-width="9" stroke-linecap="round" opacity=".72"/><path d="M-10 320 C120 270 180 345 290 300 S470 230 570 275 S760 350 920 255" fill="none" stroke="#d8eef0" stroke-width="2"/><g fill="#607c66" font-family="sans-serif" font-size="16" font-weight="700"><text x="36" y="35">N ↑</text><text x="36" y="530" font-size="12" font-weight="500">SCHEMATIC · NOT A ROAD OR NAVIGATION MAP</text><text x="680" y="530" font-size="13" font-weight="500">HINDU KUSH</text></g>${markers}</svg><div class="hk-map-legend"><span><i></i> Study areas</span><span><i class="protected-key"></i> Protected-area references</span></div></div><aside class="hk-map-side"><div class="hk-map-side-title">Mapped locations<small>Choose a marker or location</small></div><div class="hk-map-location-list">${cards}</div><div class="hk-map-detail" aria-live="polite"><b>Select a location</b><p>Its research context and regional flora/fauna will appear here.</p></div></aside></div><p class="hk-map-disclaimer">All pins are generalized research-area references, not live animal sightings or exact species coordinates. The schematic map and location details work without internet; external research links require a connection.</p></div>`;
+    const detail=mapEl.querySelector('.hk-map-detail');
+    const selectPoint=index=>{const p=allPoints[index];if(!p)return;mapEl.querySelectorAll('.hk-map-location').forEach(b=>b.classList.toggle('active',Number(b.dataset.point)===index));mapEl.querySelectorAll('.hk-map-marker').forEach(m=>m.classList.toggle('active',Number(m.dataset.point)===index));const flora=p.flora?.length?`<h4>Flora</h4><ul>${p.flora.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';const fauna=p.fauna?.length?`<h4>Fauna</h4><ul>${p.fauna.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';detail.innerHTML=`<b>${esc(p.name)}</b><p>${esc(p.note)}</p>${flora}${fauna}${p.research?`<p><strong>Research:</strong> ${esc(p.research)}</p>`:''}${p.source?`<a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">Read research source ↗</a>`:''}<small>${p.kind==='protected'?'Protected-area reference':'Generalized study-area reference'} · not a live sighting</small>`};
+    mapEl.querySelectorAll('[data-point]').forEach(el=>{el.addEventListener('click',()=>selectPoint(Number(el.dataset.point)));if(el.tagName.toLowerCase()==='g')el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPoint(Number(el.dataset.point));}})});
+    selectPoint(0);
   }
 
   document.querySelectorAll('[data-view="map"],[data-go="map"]').forEach(b=>b.addEventListener('click',()=>setTimeout(loadMap,100)));

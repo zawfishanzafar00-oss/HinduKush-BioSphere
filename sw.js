@@ -1,6 +1,6 @@
 
-const CACHE = 'hk-biosphere-shell-v10';
-const RUNTIME = 'hk-biosphere-runtime-v10';
+const CACHE = 'hk-biosphere-shell-v11';
+const RUNTIME = 'hk-biosphere-runtime-v11';
 
 const CORE = [
   './',
