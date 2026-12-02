@@ -1,6 +1,6 @@
 
-const CACHE = 'hk-biosphere-shell-v8';
-const RUNTIME = 'hk-biosphere-runtime-v8';
+const CACHE = 'hk-biosphere-shell-v9';
+const RUNTIME = 'hk-biosphere-runtime-v9';
 
 const CORE = [
   './',
@@ -9,6 +9,8 @@ const CORE = [
   './script.js',
   './biosphere-upgrades.js',
   './manifest.webmanifest',
+  './supabase-auth.js',
+  './supabase-config.js',
   './icon.svg',
   './final-polish.css',
   './final-polish.js',

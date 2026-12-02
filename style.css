@@ -178,3 +178,6 @@ html[dir="rtl"] .fauna-back dl,html[dir="rtl"] .modal-species-facts{direction:rt
 .flora-flip-card .fauna-front .fauna-card-copy p{line-height:1.55}
 .flora-intro{margin-top:24px}
 @media(max-width:900px){.flora-grid{grid-template-columns:1fr}}
+
+/* Account and admin access controls */
+#hb-admin-nav[hidden],#hb-account-admin[hidden]{display:none!important}

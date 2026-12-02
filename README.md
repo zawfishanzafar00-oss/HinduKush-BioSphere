@@ -134,3 +134,11 @@ The online Pl@ntNet endpoint only works after `PLANTNET_API_KEY` is added privat
 The 2.3 rebuild uses a continuous, locally bundled Hindu Kush landscape background across the site's sections and a locally bundled markhor-and-vines emblem. These are generated decorative assets, not documentary species evidence. See `PHOTO_AND_MODEL_STATUS.md` for the exact current state of photographs, offline matching and disease identification.
 
 **Important:** Pl@ntNet identifies plant species; it does not diagnose plant diseases. The Plant Health Lab remains a symptom-matching guide. The current offline plant finder is a trait-based catalogue guide, not offline photo recognition. Do not describe these features as AI disease diagnosis or offline AI identification.
+
+## Account improvements (December 2026)
+
+- The account menu now provides an explicit **Log out** action.
+- The login form includes **Forgot password?** and a recovery flow that lets a user set a new password from the Supabase email link.
+- An administrator-only, read-only dashboard can show registered accounts, email confirmation status and last sign-in. It is protected by a server-side allow-list; the Supabase service-role key is never sent to the browser.
+- Follow `ADMIN_SETUP_GUIDE.md` and run `supabase/admin-dashboard-setup.sql` before expecting the admin page to work. The Vercel server environment must include `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`.
+- Existing field observations remain browser-local in this release; they are not presented as centrally collected admin activity.

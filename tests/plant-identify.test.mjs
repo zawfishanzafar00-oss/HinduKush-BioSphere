@@ -27,7 +27,15 @@ const multipart=Buffer.concat([
   image,
   Buffer.from(`\r\n--${boundary}--\r\n`)
 ]);
-const req={method:'POST',headers:{'content-type':`multipart/form-data; boundary=${boundary}`},[Symbol.asyncIterator]:()=>stream(multipart)};
+const req = {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: {
+    imageBase64: image.toString('base64'),
+    mimeType: 'image/jpeg',
+    filename: 'leaf.jpg'
+  }
+};
 const originalFetch=globalThis.fetch;
 globalThis.fetch=async (url,options)=>{
   assert.match(String(url),/my-api\.plantnet\.org\/v2\/identify\/all/);
