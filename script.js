@@ -701,13 +701,13 @@ let qi=0,score=0,answered=false;function showQuiz(){const q=quizzes[qi];$('#quiz
 
   function loadMap(){
 
-    if(!mapEl||mapStarted)return;mapStarted=true;
+    if(!mapEl||mapStarted)return;
 
     const init=()=>{if(!window.L){mapEl.innerHTML='<div class="map-fallback"><b>Map library unavailable.</b><p>Connect to the internet to load the OpenStreetMap view. Your local field notebook is unaffected.</p></div>';return}
 
-      const map=L.map(mapEl,{scrollWheelZoom:false}).setView([35.85,71.78],8);window.hkRegionalMap=map;
+      const map=L.map(mapEl,{scrollWheelZoom:false}).setView([35.85,71.78],8);window.hkRegionalMap=map;mapStarted=true;
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 
      const studyAreas = [
 
@@ -1169,9 +1169,22 @@ studyAreas.forEach(area => {
 
     if(window.L){init();return}
 
-    const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
-
-    const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;s.onerror=()=>{mapEl.innerHTML='<div class="map-fallback">Unable to load the map while offline. Try again when connected.</div>'};document.head.appendChild(s);
+    mapEl.innerHTML='<div class="map-fallback"><b>Loading Chitral map…</b><p>If the map does not appear, check the internet connection and reload this section.</p></div>';
+    const css=document.createElement('link');css.rel='stylesheet';css.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
+    const sources=['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
+    let sourceIndex=0;
+    const tryScript=()=>{
+      const script=document.createElement('script');
+      script.src=sources[sourceIndex];
+      script.onload=()=>{try{init()}catch(error){mapEl.innerHTML='<div class="map-fallback"><b>Map could not be initialized.</b><p>Please reload the map section.</p></div>';console.error('[BioSphere map]',error)}};
+      script.onerror=()=>{
+        sourceIndex++;
+        if(sourceIndex<sources.length)tryScript();
+        else mapEl.innerHTML='<div class="map-fallback"><b>Map service could not be reached.</b><p>The rest of HinduKush BioSphere remains available.</p></div>';
+      };
+      document.head.appendChild(script);
+    };
+    tryScript();
 
   }
 
