@@ -1,12 +1,13 @@
 
-const CACHE = 'hk-biosphere-shell-v11';
-const RUNTIME = 'hk-biosphere-runtime-v11';
+const CACHE = 'hk-biosphere-shell-v12';
+const RUNTIME = 'hk-biosphere-runtime-v12';
 
 const CORE = [
   './',
   './index.html',
   './style.css',
   './script.js',
+  './offline-map.js',
   './biosphere-upgrades.js',
   './manifest.webmanifest',
   './supabase-auth.js',
