@@ -1,12 +1,12 @@
-
-const CACHE = 'hk-biosphere-shell-v12';
-const RUNTIME = 'hk-biosphere-runtime-v12';
+const CACHE = 'hk-biosphere-shell-v13';
+const RUNTIME = 'hk-biosphere-runtime-v13';
 
 const CORE = [
   './',
   './index.html',
   './style.css',
   './script.js',
+  './plant-model.js',
   './offline-map.js',
   './biosphere-upgrades.js',
   './manifest.webmanifest',
@@ -17,7 +17,10 @@ const CORE = [
   './final-polish.js',
   './assets/chitral-valley-hero.png',
   './assets/hindukush-fullscape.webp',
-  './assets/markhor-vine-emblem.webp'
+  './assets/markhor-vine-emblem.webp',
+  './assets/plant-model/model.json',
+  './assets/plant-model/metadata.json',
+  './assets/plant-model/weights.bin'
 ];
 
 const REMOTE_CACHE_HOSTS = [
@@ -122,3 +125,4 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
+
